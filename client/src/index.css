@@ -1,0 +1,97 @@
+/* ── Design Tokens ────────────────────────────────────────────────────────── */
+:root {
+  /* Backgrounds — deep navy-charcoal palette */
+  --bg-base    : #080a0e;
+  --bg-surface : #0d1017;
+  --bg-elevated: #141820;
+
+  /* Borders */
+  --border: #1c2130;
+  --border-focus: #2e3a52;
+
+  /* Accent colours */
+  --accent-green: #00e676;
+  --accent-red  : #ff3d51;
+  --accent-amber: #ffc233;
+  --accent-cyan : #00b4d8;
+
+  /* Text */
+  --text-primary  : #dce3ef;
+  --text-secondary: #7a8799;
+  --text-muted    : #333d50;
+
+  /* Typography */
+  --font-display: 'Rajdhani', 'Arial Narrow', sans-serif;
+  --font-mono   : 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+  --font-body   : 'DM Sans', 'Helvetica Neue', sans-serif;
+
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* Transitions */
+  --transition-fast: 0.12s ease;
+  --transition-std : 0.25s ease;
+}
+
+/* ── Reset ────────────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing : antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg-base);
+  color           : var(--text-primary);
+  font-family     : var(--font-body);
+  line-height     : 1.5;
+  overflow-x      : hidden;
+}
+
+/* ── Scrollbar ────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar       { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-base); }
+::-webkit-scrollbar-thumb { background: var(--border-focus); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* ── Selection ────────────────────────────────────────────────────────────── */
+::selection {
+  background: rgba(255, 194, 51, 0.25);
+  color      : var(--text-primary);
+}
+
+/* ── Focus ────────────────────────────────────────────────────────────────── */
+:focus-visible {
+  outline       : 2px solid var(--accent-amber);
+  outline-offset: 3px;
+  border-radius : var(--radius-sm);
+}
+
+/* ── Global Animations ────────────────────────────────────────────────────── */
+@keyframes pulseFade {
+  0%, 100% { opacity: 1;   }
+  50%       { opacity: 0.4; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0);   }
+}
+
+@keyframes scanLine {
+  0%   { background-position: 0 0;    }
+  100% { background-position: 0 100%; }
+}
+
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 6px var(--accent-amber); }
+  50%       { box-shadow: 0 0 18px var(--accent-amber), 0 0 32px rgba(255,194,51,0.15); }
+}
